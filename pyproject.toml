@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sxentrie"
+version = "1.1.1"
+description = "Wireless ADB automation for Termux"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Sxentrie Team"}
+]
+dependencies = [
+    "zeroconf>=0.149.16",
+    "ifaddr>=0.2.0",
+    "rich>=15.0.0",
+]
+
+[project.scripts]
+sxentrie = "sxentrie.cli.main:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["sxentrie", "sxentrie.core", "sxentrie.ui", "sxentrie.cli", "sxentrie.cli.commands"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.3.0",
+    "mypy>=1.9.0",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.mypy]
+ignore_missing_imports = true
+disallow_untyped_defs = true
+warn_return_any = true
+warn_unused_ignores = true
